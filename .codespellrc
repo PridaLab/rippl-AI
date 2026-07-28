@@ -1,0 +1,9 @@
+[codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = .git,.git-meta,.gitignore,.gitattributes,.codespellrc,*.pb,optimized_models
+check-hidden = true
+# Ignore embedded base64 image data in Jupyter notebooks
+ignore-regex = ^\s*"image/\S+": ".*
+# momento - Spanish word ("moment") in Spanish-language code comment
+# commun - abbreviation of "Communications" (journal: Nat Commun Biol)
+ignore-words-list = momento,commun

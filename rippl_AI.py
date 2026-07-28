@@ -33,12 +33,12 @@ def predict(LFP,sf,d_sf=1250,arch='CNN1D',model_number=1,channels=np.arange(8),n
               for each architecture, sorted by performance, 1 being the best, and 5 the last. 
               A sixth model is included if single-channel data needs to be used.
         channels: Channels to be used for detection (np.array or list: 1 x 8). This is the most 
-              senstive parameter, because models will be looking for specific spatial features 
+              sensitive parameter, because models will be looking for specific spatial features 
               over all channels. Counting starts in 0. 
               The two main remarks are: 
                 - All models have been trained to look at features in the pyramidal layer (SP), 
                   so for them to work at their maximum potential, the selected channels would  
-                  ideally be centered in the SP, with a postive deflection on the first channels  
+                  ideally be centered in the SP, with a positive deflection on the first channels  
                   (upper channels) and a negative deflection on the last channels (lower channels).  
                 - For all combinations of architectures and model_numbers, channels has to be  
                   of size 8. There is only one exception, for architecture = 2D-CNN with  
@@ -59,7 +59,7 @@ def predict(LFP,sf,d_sf=1250,arch='CNN1D',model_number=1,channels=np.arange(8),n
         new_model: Other re-trained model you want to use for detection. If you have used our re-train function 
               to adapt the optimized models to your own data (see rippl_AI.retrain() for more details),
               you can input the new_model here to use it to predict your events.
-              IMPORTANT! If you are using new_model, the data wont be processed, so make sure to 
+              IMPORTANT! If you are using new_model, the data won't be processed, so make sure to 
                          have your data z-scored, subsampled at your subsampling freq and with the 
                          correct channels before calling predict, for example using the process_LFPfunction  
               IMPORTANT! If you are using a new_model, you have to pass as arguments its number of 
@@ -72,7 +72,7 @@ def predict(LFP,sf,d_sf=1250,arch='CNN1D',model_number=1,channels=np.arange(8),n
         SWR_prob: model output for every sample of the LFP (np.array: n_samples x 1). 
                  It can be interpreted as the confidence or probability of a SWR event, so values 
                  close to 0 mean that the model is certain that there are not SWRs, and values close 
-                 to 1 that the model is very sure that there is a SWR hapenning.
+                 to 1 that the model is very sure that there is a SWR happening.
         LFP_norm: LFP data used as an input to the model (np.array: n_samples x len(channels)). 
                  It is undersampled, z-scored, and transformed to used the channels specified in channels.
 
@@ -82,7 +82,7 @@ def predict(LFP,sf,d_sf=1250,arch='CNN1D',model_number=1,channels=np.arange(8),n
     #channels=opt['channels']
     if new_model==None:
         norm_LFP=process_LFP(LFP,sf,d_sf,channels)
-    else: # Data is supossedly already normalized when using new model
+    else: # Data is supposedly already normalized when using new model
         norm_LFP=LFP
     prob=prediction_parser(norm_LFP,arch,model_number,new_model,n_channels,n_timesteps)
 
@@ -127,20 +127,20 @@ def get_intervals(y,threshold=None,LFP_norm=None,sf=1250,win_size=100,file_path=
         LFP_norm: (n,n_channels), normalized input signal of the model
         sf: (int), sampling frequency (Hz) of the LFP_norm/model output. 
             Change if used is different than 1250
-        win_size: (int), length of the displayed ripples in miliseconds
+        win_size: (int), length of the displayed ripples in milliseconds
         file_path: (str), absolute path of the folder where the .txt with the predictions 
             will be generated. Leave empty if you don't want to generate the file
-        merge_win: (float), minimal length of the interval in miliseconds between predictions. If 
+        merge_win: (float), minimal length of the interval in milliseconds between predictions. If 
             two detections are closer in time than this parameter, they will be merged together
     
 
     Output:
     -------
 
-        predictions: (n_events,2), returns the time (seconds) of the begining and end of each event
+        predictions: (n_events,2), returns the time (seconds) of the beginning and end of each event
             4 possible use cases, depending on which parameter combination is used when calling the function.
             1.- (y): a histogram of the output is displayed, you drag a vertical bar to select your th
-            2.- (y,th): no GUI is displayed, the predictions are gererated automatically
+            2.- (y,th): no GUI is displayed, the predictions are generated automatically
             3.- (y,LFP_norm): some examples of detected events are displayed next to the histogram
             4.- (y,LFP_norm,th): same case as 3, but the initial location of the bar is th
     
@@ -298,7 +298,7 @@ def get_intervals(y,threshold=None,LFP_norm=None,sf=1250,win_size=100,file_path=
         button_plot.on_clicked(plot_button_click)
         plt.show(block=True)
 
-    # If no threhold is defined, choose your own with the GUI,without LFP_norm plotting
+    # If no threshold is defined, choose your own with the GUI,without LFP_norm plotting
     elif threshold==None:
         axcolor = (20/255,175/255,245/255) # light blue
         hovercolor=(214/255,255/255,255/255)
@@ -345,7 +345,7 @@ def get_intervals(y,threshold=None,LFP_norm=None,sf=1250,win_size=100,file_path=
 
         plt.connect('motion_notify_event', on_click)
         plt.show(block=True)
-    # If threshold is defined, and no LFP_norm is passsed, the function simply generates the predictions     
+    # If threshold is defined, and no LFP_norm is passed, the function simply generates the predictions     
     else:
         predictions_index=get_predictions_index(y,threshold,merge_samples=merge_s)
         if file_path:
@@ -434,7 +434,7 @@ def retrain_model(LFP_retrain,GT_retrain,LFP_val,GT_val,arch,parameters=None,sav
             - For 'XGBOOST', not needed.
             - For 'SVM', one parameter is needed:
                     - parameters['Undersampler proportion']: Any value between 0 and 1. 
-                        This parameter eliminates samples where no ripple is present untill the 
+                        This parameter eliminates samples where no ripple is present until the 
                         desired proportion is achieved: 
                         Undersampler proportion= Positive samples/Negative samples
             - For 'LSTM', 'CNN1D' and 'CNN2D', two things are needed:
@@ -444,7 +444,7 @@ def retrain_model(LFP_retrain,GT_retrain,LFP_val,GT_val,arch,parameters=None,sav
                         before updating the weights
         save_path: (string). Path where the retrained model will be saved
         d_sf:      (int) Desired subsampling frequency (in Hz)
-        merge_win: (float). Minimal length of the interval in miliseconds between predictions. If 
+        merge_win: (float). Minimal length of the interval in milliseconds between predictions. If 
                     two detections are closer in time than this parameter, they will be merged together
 
     

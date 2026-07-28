@@ -48,7 +48,7 @@ def loadChunk(fid, nChannels, channels, nSamples, precision):
     data = fid.read(size)
 
     # fromstring to read the data as int16
-    # reshape to give it the appropiate shape (nSamples x nChannels)
+    # reshape to give it the appropriate shape (nSamples x nChannels)
     data = np.fromstring(data, dtype=np.int16).reshape(nSamples, len(channels))
     data = data[:, channels]
 
@@ -70,7 +70,7 @@ def bz_LoadBinary(filename, nChannels, channels, sampleSize, verbose=False):
             print("fileStart ", fileStart)
         status = f.seek(0, 2) # Go to the end of the file
         fileStop = f.tell()
-        f.seek(0, 0) # Back to the begining
+        f.seek(0, 0) # Back to the beginning
         if verbose:
             print("fileStop ", fileStop)
 
@@ -102,7 +102,7 @@ def bz_LoadBinary(filename, nChannels, channels, sampleSize, verbose=False):
             if verbose:
                 print("size data ", np.size(data, 0))
 
-            # Read all chuncks
+            # Read all chunks
             i = 0
             for j in range(nChunks):
                 d = loadChunk(f, nChannels, channels, nSamplesPerChunk/nChannels, sampleSize)
@@ -469,7 +469,7 @@ def get_predictions_index(predictions,threshold=0.5,merge_samples=0):
     '''
     [pred_indexes] = get_predictions_index(predictions, thershold)
 
-    Returns the begining and ending samples of the events above a given threshold
+    Returns the beginning and ending samples of the events above a given threshold
     
     Inputs:
     -------
@@ -479,7 +479,7 @@ def get_predictions_index(predictions,threshold=0.5,merge_samples=0):
     
     Output:
     -------
-        pred_indexes:	Nx2, array containing the begining and ending index sample of the events
+        pred_indexes:	Nx2, array containing the beginning and ending index sample of the events
     '''
     aux=np.copy(predictions)
     aux[aux>=threshold]=1
@@ -552,7 +552,7 @@ def format_predictions(path,preds,d_sf):
     return  
 
 
-# Performance (precission, recall, F1) metrics
+# Performance (precision, recall, F1) metrics
 
 def get_performance(pred_events, true_events, threshold=0, exclude_matched_trues=False, verbose=True):
 
@@ -565,7 +565,7 @@ def get_performance(pred_events, true_events, threshold=0, exclude_matched_trues
         pred_events		 Nx2 matrix with start and end of pred events (seconds)
         true_events		 Mx2 matrix with start and end of true events (seconds)
         threshold		   Threshold to IoU. By default is 0
-        exclude_matched_trues False by defaut (one true can match many predictions)
+        exclude_matched_trues False by default (one true can match many predictions)
 
     Output:
     -------
@@ -674,12 +674,12 @@ def intersection_over_union(x, y):
         
     elif len(x)==0:
         
-        print('x is empty. Cant perform IoU')
+        print("x is empty. Can't perform IoU")
         return np.array([]), np.array([]), np.zeros((y.shape[0], 1))
         
     elif len(y)==0:
         
-        print('y is empty. Cant perform IoU')
+        print("y is empty. Can't perform IoU")
         return np.array([]), np.zeros((1, x.shape[0])), np.array([])
 
 
@@ -712,10 +712,10 @@ def split_data(x,GT,window_dur=60,d_sf=1250,split=0.7):
     -------
         x:			[n X n_channels] matrix with the LFP values of the session
         GT:			[n events x 2]	initial and end times of each events
-        window_dur: float, length in seconds of the chunks that will be asigned 
+        window_dur: float, length in seconds of the chunks that will be assigned 
                     randomly to train or validation subsets
         d_sf:		(int), sampling frequency of the passed data
-        split:		float, proportion of windows that will be asigned to the 
+        split:		float, proportion of windows that will be assigned to the 
                     train subset (the final proportion will diverge, being random)
     
     Output:
@@ -771,7 +771,7 @@ def retraining_parser(arch,x_train_or,events_train,x_test,events_test,params=Non
             - In 'XGBOOST': not needed
             - In 'SVM':     
                 params['Undersampler proportion']. Any value between 0 and 1. This parameter eliminates 
-                                samples where no ripple is present untill the desired proportion is achieved: 
+                                samples where no ripple is present until the desired proportion is achieved: 
                                 Undersampler proportion= Positive samples/Negative samples
             - In 'LSTM', 'CNN1D' and 'CNN2D': 
                 params['Epochs']. The number of times the training data set will be used to train the model
@@ -835,7 +835,7 @@ def retraining_parser(arch,x_train_or,events_train,x_test,events_test,params=Non
         y_test_aux=y_test[:x_test_len-x_test_len%timesteps].reshape(-1,timesteps)
         y_test=rec_signal(y_test_aux)
 
-        #Under sampler: discards windows where there is no ripples untill the desired proportion between ripple/no ripple is achieved
+        #Under sampler: discards windows where there is no ripples until the desired proportion between ripple/no ripple is achieved
         # If no params is provided, the defect proportion will be 0.5
         if params==None:
             us_prop=0.5
@@ -1017,9 +1017,9 @@ class saved_intervals:
         return(self.keeps[self.index+n])
     def get_TP(self,n):
         return(self.TP[self.index+n])
-    # Individual keep change, change keep to discard and viceversa for a single value
+    # Individual keep change, change keep to discard and vice-versa for a single value
     def change_keep(self,ind):
-        if (self.check_index(ind)): # True if out of bounds, returns True for excetion handling
+        if (self.check_index(ind)): # True if out of bounds, returns True for exception handling
             return True
         self.keeps[self.index+ind]= not (self.keeps[self.index+ind])
     # Multiple keep change, sets keep from index to index+number equal to value
@@ -1050,11 +1050,11 @@ def manual_curation(events,data,file_path,win_size=100,gt_events=None,sf=1250):
 
     Inputs:
     -------
-        events: (2,n_det) array with events begining and end times (seconds)
+        events: (2,n_det) array with events beginning and end times (seconds)
         data: (n,n_channels) normalized array with the input data
         file_path: (str) absolute path of the folder where the .txt with the 
             curated predictions will be saved
-        win_size: (int) length of the displayed ripples in miliseconds
+        win_size: (int) length of the displayed ripples in milliseconds
         gt_events: (2,n_gt_events) ground truth events beginning and end times (seconds)
         sf: (int) sampling frequency (Hz) of the data/model output. 
             Change if different than 1250
@@ -1067,7 +1067,7 @@ def manual_curation(events,data,file_path,win_size=100,gt_events=None,sf=1250):
 
     Use cases:
         1. If no GT events are provided, a the detected events will be provided, 
-            you can select which ones you want to keep (highligted in green)
+            you can select which ones you want to keep (highlighted in green)
            and which ones to discard (in red)
         2. If GT events are provided, true positive detections (TP) will be 
             displayed in green. If for any reason you want to discard correct 
@@ -1208,7 +1208,7 @@ def manual_curation(events,data,file_path,win_size=100,gt_events=None,sf=1250):
                 row_ind,col_ind=np.argwhere(axes==ax)[0]
                 clicked_ind=(row_ind*int(events_in_screen/5)+col_ind)
 
-                if oIn.change_keep(clicked_ind):    # If out of bounds, close early, dont change color
+                if oIn.change_keep(clicked_ind):    # If out of bounds, close early, don't change color
                     return
                 check_colors(oIn,clicked_ind,ax)
                 curated_intervals=oIn.intervals[oIn.keeps]
@@ -1233,7 +1233,7 @@ def plot_all_events(t_events, lfp, sf, win=0.100, title='', savefig=''):
         events (numpy array):
             Array of size (#events, 1) with all times of events
         lfp (numpy array):
-            formated lfp with all channels
+            formatted lfp with all channels
         sf (int): 
             sampling frequency of the 'lfp' variable
 
@@ -1403,7 +1403,7 @@ def build_CNN2D(conf, input_shape = (50,8,1)):
 def build_CNN1D(n_channels,timesteps,conf):
     '''
     model = build_CNN1D(n_channels, timesteps, conf)\n
-    Returns a 1D convolutional neural network. If the desired configuration will create problems, and exception with sugestions is thrown\n
+    Returns a 1D convolutional neural network. If the desired configuration will create problems, and exception with suggestions is thrown\n
     
     Inputs:
     -------
