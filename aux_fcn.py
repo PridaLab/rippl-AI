@@ -1208,7 +1208,7 @@ def manual_curation(events,data,file_path,win_size=100,gt_events=None,sf=1250):
                 row_ind,col_ind=np.argwhere(axes==ax)[0]
                 clicked_ind=(row_ind*int(events_in_screen/5)+col_ind)
 
-                if oIn.change_keep(clicked_ind):    # If out of bounds, close early, dont change color
+                if oIn.change_keep(clicked_ind):    # If out of bounds, close early, don't change color
                     return
                 check_colors(oIn,clicked_ind,ax)
                 curated_intervals=oIn.intervals[oIn.keeps]
