@@ -674,12 +674,12 @@ def intersection_over_union(x, y):
         
     elif len(x)==0:
         
-        print('x is empty. Can't perform IoU')
+        print("x is empty. Can't perform IoU")
         return np.array([]), np.array([]), np.zeros((y.shape[0], 1))
         
     elif len(y)==0:
         
-        print('y is empty. Can't perform IoU')
+        print("y is empty. Can't perform IoU")
         return np.array([]), np.zeros((1, x.shape[0])), np.array([])
 
 
