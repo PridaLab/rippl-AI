@@ -552,7 +552,7 @@ def format_predictions(path,preds,d_sf):
     return  
 
 
-# Performance (precission, recall, F1) metrics
+# Performance (precision, recall, F1) metrics
 
 def get_performance(pred_events, true_events, threshold=0, exclude_matched_trues=False, verbose=True):
 
